@@ -1,0 +1,14 @@
+Farmers often struggle to identify plant diseases at an early stage. Some diseases look similar, making manual identification difficult.
+
+We will develop an ML model that analyzes a plant leaf image and predicts whether the plant is healthy or affected by a particular disease.
+
+Example:
+
+User uploads a tomato leaf image.
+
+The model predicts:
+- Plant: Tomato
+- Disease: Early Blight
+- Prediction confidence: 96%
+- Suggested next step: Consult an agricultural expert for appropriate treatment.
+The confidence is a model score, not a guarantee of diagnosis.

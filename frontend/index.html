@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantGuard AI | Plant Disease Detection</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">🌿</div>
+                <h2>PlantGuard <span>AI</span></h2>
+            </div>
+
+            <nav>
+                <a href="#dashboard" class="active">◈ Dashboard</a>
+                <a href="#detector">◎ Disease Detector</a>
+                <a href="#history">◷ Prediction History</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="online-dot"></span>
+                AI Engine Online
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Plant Health Dashboard</h1>
+                    <p>Detect plant diseases using artificial intelligence.</p>
+                </div>
+
+                <div class="profile">PG</div>
+
+            </header>
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Predictions</p>
+                    <h2 id="totalCount">0</h2>
+                    <small>Images analyzed</small>
+                </div>
+
+                <div class="stat-card healthy">
+                    <p>Healthy Plants</p>
+                    <h2 id="healthyCount">0</h2>
+                    <small>Healthy classifications</small>
+                </div>
+
+                <div class="stat-card diseased">
+                    <p>Disease Detected</p>
+                    <h2 id="diseaseCount">0</h2>
+                    <small>Potential disease classifications</small>
+                </div>
+
+            </section>
+
+
+            <!-- DETECTOR -->
+
+            <section class="main-grid" id="detector">
+
+                <div class="panel upload-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Plant Disease Detector</h2>
+                            <p>Upload a clear image of a plant leaf.</p>
+                        </div>
+
+                        <span class="ai-badge">AI POWERED</span>
+                    </div>
+
+
+                    <label for="imageInput" class="upload-area" id="uploadArea">
+
+                        <div id="uploadPlaceholder">
+
+                            <div class="upload-icon">📷</div>
+
+                            <h3>Upload Plant Leaf Image</h3>
+
+                            <p>Click to browse or drag and drop an image</p>
+
+                            <small>JPG, JPEG, PNG · Maximum 10 MB</small>
+
+                        </div>
+
+                        <img
+                            id="imagePreview"
+                            class="hidden"
+                            alt="Selected plant leaf preview"
+                        >
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/png,image/jpeg"
+                        hidden
+                    >
+
+                    <div class="upload-actions">
+
+                        <button id="predictBtn" onclick="predictDisease()">
+                            Analyze Plant →
+                        </button>
+
+                        <button id="resetBtn" class="reset-btn" onclick="resetUpload()">
+                            Reset
+                        </button>
+
+                    </div>
+
+                    <p id="errorMessage" class="error-message"></p>
+
+                </div>
+
+
+                <!-- RESULT -->
+
+                <div class="panel result-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Detection Result</h2>
+                            <p>Latest AI prediction</p>
+                        </div>
+                    </div>
+
+
+                    <div id="emptyResult" class="empty-result">
+
+                        <div class="empty-icon">🌱</div>
+
+                        <h3>Waiting for image</h3>
+
+                        <p>Upload a plant leaf to begin analysis.</p>
+
+                    </div>
+
+
+                    <div id="resultContent" class="hidden">
+
+                        <div class="result-status" id="resultStatus">
+                            Healthy
+                        </div>
+
+                        <h2 id="diseaseName">Disease Name</h2>
+
+                        <div class="confidence-section">
+
+                            <div class="confidence-heading">
+                                <span>Model Confidence</span>
+                                <strong id="confidenceValue">0%</strong>
+                            </div>
+
+                            <div class="progress">
+                                <div id="confidenceBar"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="info-box">
+                            <h3>About the prediction</h3>
+                            <p id="description"></p>
+                        </div>
+
+                        <div class="info-box recommendation">
+                            <h3>Suggested next step</h3>
+                            <p id="recommendation"></p>
+                        </div>
+
+                        <div class="top-predictions">
+                            <h3>Top 3 Predictions</h3>
+
+                            <div id="topPredictions"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORY -->
+
+            <section class="panel history-panel" id="history">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h2>Recent Predictions</h2>
+                        <p>Your previous plant disease analyses.</p>
+                    </div>
+
+                    <button class="clear-btn" onclick="clearHistory()">
+                        Clear History
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>PLANT / DISEASE</th>
+                                <th>STATUS</th>
+                                <th>CONFIDENCE</th>
+                                <th>TIME</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTable">
+
+                            <tr>
+                                <td colspan="4" class="no-data">
+                                    No predictions yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <footer>
+                PlantGuard AI © 2026 | Deep Learning Plant Disease Detection
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
